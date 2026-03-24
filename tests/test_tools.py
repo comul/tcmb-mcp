@@ -74,3 +74,48 @@ async def test_get_rates_404():
     respx.get(url).mock(return_value=httpx.Response(404))
     with pytest.raises(ToolError, match="No exchange rate data available"):
         await mcp.call_tool("get_rates", {"date": "2024-04-06"})
+
+
+@respx.mock
+async def test_convert_try_to_usd():
+    """100 TRY → USD using forex_selling rate."""
+    respx.get(TCMB_TODAY_URL).mock(return_value=httpx.Response(200, text=SAMPLE_XML))
+    result = await mcp.call_tool(
+        "convert", {"amount": 100, "from_currency": "TRY", "to_currency": "USD"}
+    )
+    data = parse_result(result)
+    assert abs(data["result"] - 100 / 32.5678) < 0.01
+    assert data["from"] == "TRY"
+    assert data["to"] == "USD"
+
+
+@respx.mock
+async def test_convert_usd_to_try():
+    """100 USD → TRY using forex_selling rate."""
+    respx.get(TCMB_TODAY_URL).mock(return_value=httpx.Response(200, text=SAMPLE_XML))
+    result = await mcp.call_tool(
+        "convert", {"amount": 100, "from_currency": "USD", "to_currency": "TRY"}
+    )
+    data = parse_result(result)
+    assert abs(data["result"] - 3256.78) < 0.01
+
+
+@respx.mock
+async def test_convert_usd_to_eur():
+    """Cross-rate conversion: USD → TRY → EUR."""
+    respx.get(TCMB_TODAY_URL).mock(return_value=httpx.Response(200, text=SAMPLE_XML))
+    result = await mcp.call_tool(
+        "convert", {"amount": 100, "from_currency": "USD", "to_currency": "EUR"}
+    )
+    data = parse_result(result)
+    expected = 100 * 32.5678 / 35.0123
+    assert abs(data["result"] - expected) < 0.01
+
+
+@respx.mock
+async def test_convert_invalid_currency():
+    respx.get(TCMB_TODAY_URL).mock(return_value=httpx.Response(200, text=SAMPLE_XML))
+    with pytest.raises(ToolError, match="Unknown currency code"):
+        await mcp.call_tool(
+            "convert", {"amount": 100, "from_currency": "XYZ", "to_currency": "TRY"}
+        )
