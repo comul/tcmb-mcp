@@ -3,6 +3,9 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![MCP](https://img.shields.io/badge/MCP-compatible-green.svg)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitLab](https://img.shields.io/badge/GitLab-kaynak-orange.svg)](https://gitlab.com/tools2981243/tcmb-mcp)
+
+> **Not:** Bu proje [GitLab](https://gitlab.com/tools2981243/tcmb-mcp) üzerinde barındırılmaktadır. GitHub deposu salt okunur bir yansıdır. Lütfen issue ve merge request'lerinizi GitLab üzerinden açın.
 
 AI asistanınıza **TCMB döviz kurlarına** gerçek zamanlı erişim sağlayın — güncel kurlar, 1996'ya kadar uzanan geçmiş veriler ve anlık döviz çevirisi.
 
