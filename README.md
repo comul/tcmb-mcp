@@ -3,6 +3,9 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![MCP](https://img.shields.io/badge/MCP-compatible-green.svg)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitLab](https://img.shields.io/badge/GitLab-source-orange.svg)](https://gitlab.com/tools2981243/tcmb-mcp)
+
+> **Note:** This project is hosted on [GitLab](https://gitlab.com/tools2981243/tcmb-mcp). The GitHub repository is a read-only mirror. Please open issues and merge requests on GitLab.
 
 Give your AI assistant real-time access to **Turkey's Central Bank (TCMB) exchange rates** — today's rates, historical data going back to 1996, and instant currency conversion.
 
