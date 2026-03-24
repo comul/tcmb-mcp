@@ -150,11 +150,105 @@ Add to your `claude_desktop_config.json`:
 
 ### Claude Code
 
-Add to your MCP settings or run directly:
+```bash
+claude mcp add tcmb -- python -m tcmb_mcp
+```
+
+### Cursor
+
+Add to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "tcmb": {
+      "command": "python",
+      "args": ["-m", "tcmb_mcp"]
+    }
+  }
+}
+```
+
+### Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "tcmb": {
+      "command": "python",
+      "args": ["-m", "tcmb_mcp"]
+    }
+  }
+}
+```
+
+### VS Code (GitHub Copilot)
+
+Add to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
+    "tcmb": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "tcmb_mcp"]
+    }
+  }
+}
+```
+
+### Cline
+
+Add to `.cline/mcp_settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "tcmb": {
+      "command": "python",
+      "args": ["-m", "tcmb_mcp"]
+    }
+  }
+}
+```
+
+### Continue.dev
+
+Add to `~/.continue/config.yaml`:
+
+```yaml
+mcpServers:
+  - name: tcmb
+    command: python
+    args: ["-m", "tcmb_mcp"]
+```
+
+### Pi-Agent
+
+Pi-Agent doesn't support MCP natively. Use the provided extension:
 
 ```bash
-python -m tcmb_mcp
+cp contrib/pi-agent/tcmb.ts ~/.pi/agent/extensions/
 ```
+
+See [`contrib/pi-agent/README.md`](contrib/pi-agent/README.md) for details.
+
+### Standalone CLI
+
+For agents without MCP support, use `tcmb-cli`:
+
+```bash
+tcmb-cli list-currencies
+tcmb-cli get-rates --date 2024-04-02 --currencies USD,EUR
+tcmb-cli convert --amount 100 --from USD --to EUR
+```
+
+### SDK Integrations
+
+For OpenAI Agents SDK, LangChain, and Google ADK examples, see [`docs/integrations.md`](docs/integrations.md).
 
 ### HTTP Transport (Docker)
 
