@@ -4,6 +4,8 @@ Code snippets for using the TCMB MCP server with popular AI agent SDKs.
 
 All examples use the **stdio** transport. For remote deployment, replace with the streamable-http URL.
 
+[Türkçe](integrations.tr.md)
+
 ---
 
 ## OpenAI Agents SDK

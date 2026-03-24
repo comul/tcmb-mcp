@@ -8,6 +8,8 @@ Give your AI assistant real-time access to **Turkey's Central Bank (TCMB) exchan
 
 Built on the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), this server works with Claude Desktop, Claude Code, and any MCP-compatible client.
 
+[Türkçe](README.tr.md)
+
 ---
 
 ## What Can It Do?
